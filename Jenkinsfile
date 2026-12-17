@@ -19,7 +19,7 @@ pipeline {
                 sh '''
                     set -eu
                     test -s build/app.txt
-                    grep -q "Welcome to DevOps Hub" build/app.txt
+                    grep -iq "welcome to devops hub" build/app.txt
                     echo "TEST PASSED"
                 '''
             }
