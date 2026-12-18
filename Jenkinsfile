@@ -61,6 +61,12 @@ pipeline {
             }
         }
 
+        stage('Failure Demo') {
+            steps {
+                sh 'exit 1'
+            }
+        }
+
         stage('Deploy') {
             steps {
                 sh '''
