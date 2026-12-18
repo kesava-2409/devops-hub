@@ -79,8 +79,17 @@ stage('Credentials Demo') {
 
     post {
         success {
+         echo 'Pipeline completed successfully.'
+
             archiveArtifacts artifacts: 'devops-hub-build.tar.gz,build/**',
                              fingerprint: true
         }
+         failure {
+        echo 'Pipeline failed. Please check Console Output.'
+    }
+
+    always {
+        echo 'Pipeline execution finished.'
     }
 }
+    
