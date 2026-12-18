@@ -1,5 +1,17 @@
 pipeline {
     agent any
+    parameters {
+    choice(
+        name: 'DEPLOY_ENV',
+        choices: ['Development', 'Testing', 'Production'],
+        description: 'Select deployment environment'
+    )
+}
+
+environment {
+    APP_NAME = 'DevOps Hub'
+    APP_VERSION = '2.0'
+}
 
     stages {
         stage('Build') {
@@ -25,10 +37,36 @@ pipeline {
             }
         }
 
+stage('Credentials Demo') {
+    steps {
+        withCredentials([
+            usernamePassword(
+                credentialsId: 'devops-demo-credentials',
+                usernameVariable: 'DEMO_USERNAME',
+                passwordVariable: 'DEMO_PASSWORD'
+            )
+        ]) {
+            sh '''
+                set -eu
+                test -n "$DEMO_USERNAME"
+                test -n "$DEMO_PASSWORD"
+
+                echo "Credentials loaded successfully"
+                echo "Secret values are not displayed"
+            '''
+        }
+    }
+}
+
+
         stage('Deploy') {
             steps {
-                sh '''
-                    set -eu
+               sh '''
+                  set +x
+                  set -eu
+                  echo "Application: $APP_NAME"
+                  echo "Version: $APP_VERSION"
+                  echo "Environment: $DEPLOY_ENV"
                     DEPLOY_DIR="/tmp/devops-hub-deployment"
                     mkdir -p "$DEPLOY_DIR"
                     cp build/app.txt "$DEPLOY_DIR/app.txt"
